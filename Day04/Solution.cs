@@ -1,24 +1,38 @@
-﻿using System.Security.Cryptography;
+﻿#!/user/bin/env -S dotnet --
+#:include ../AocBase.cs
+#:project ../AocHelper/AocHelper.csproj
+
+using System.Security.Cryptography;
 using System.Text;
-// ReSharper disable AccessToModifiedClosure
-// ReSharper disable SuggestVarOrType_BuiltInTypes
 
-namespace Day04;
+namespace Aoc.Day01;
 
-internal static partial class Program
+internal abstract class Solution : AocBase
 {
-    private const string Title = "\n## Day 4: The Ideal Stocking Stuffer ##";
-    private const string AdventOfCode = "https://adventofcode.com/2015/day/4";
-    private const long ExpectedPartOne = 282749;
-    private const long ExpectedPartTwo = 9962624;
+    private static readonly AocArgs AocArgs = new() {
+        Title = "\n## Day 4: The Ideal Stocking Stuffer ##",
+        AdventOfCode = "https://adventofcode.com/2015/day/4",
+        ExpectedPartOne = 282749,
+        ExpectedPartTwo = 9962624
+    };
 
-    private static long PartOne(string secretKey)
+    private static int Main(string[] args)
+    {
+        if (args.Length == 0) {
+            Console.Write("No input files specified in command line");
+            return 1;
+        }
+
+        return Execute(args, AocArgs, PartOne, PartTwo);
+    }
+
+    private static Result PartOne(string secretKey)
     {
         return GetSmallestSuffix(secretKey, StartsWith5Zeros);
         bool StartsWith5Zeros(Span<byte> hash) => hash[0] == 0 && hash[1] == 0 && (hash[2] & 0xF0) == 0;
     }
-    
-    private static long PartTwo(string secretKey)
+
+    private static Result PartTwo(string secretKey)
     {
         return GetSmallestSuffix(secretKey, StartsWith6Zeros);
         bool StartsWith6Zeros(Span<byte> hash) => hash[0] == 0 && hash[1] == 0 && hash[2] == 0;
