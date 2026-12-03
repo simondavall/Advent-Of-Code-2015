@@ -1,5 +1,7 @@
 ﻿using System.Security.Cryptography;
 using System.Text;
+// ReSharper disable AccessToModifiedClosure
+// ReSharper disable SuggestVarOrType_BuiltInTypes
 
 namespace Day04;
 

@@ -1,41 +1,50 @@
-﻿namespace Day01;
+﻿#!/user/bin/env -S dotnet --
+#:include ../AocBase.cs
+#:project ../AocHelper/AocHelper.csproj
 
-internal static partial class Program
+namespace Aoc.Day01;
+
+internal abstract class Solution : AocBase
 {
-    private const string Title = "\n## Day 1: Not Quite Lisp ##";
-    private const string AdventOfCode = "https://adventofcode.com/2015/day/1";
-    private const long ExpectedPartOne = 74;
-    private const long ExpectedPartTwo = 1795;
+    private static readonly AocArgs AocArgs = new() {
+        Title = "\n## Day 1: Not Quite Lisp ##",
+        AdventOfCode = "https://adventofcode.com/2015/day/1",
+        ExpectedPartOne = 74,
+        ExpectedPartTwo = 1795
+    };
 
-    private static long PartOne(string data)
+    private static int Main(string[] args)
+    {
+        if (args.Length == 0) {
+            Console.Write("No input files specified in command line");
+            return 1;
+        }
+
+        return Execute(args, AocArgs, PartOne, PartTwo);
+    }
+
+    private static Result PartOne(string input)
     {
         long floor = 0;
 
-        foreach (char c in data)
-        {
-            floor += Next(c, floor);
-        }
+        foreach (var c in input)
+            floor += c == '(' ? 1 : -1;
 
         return floor;
     }
 
-    private static long PartTwo(string data)
+    private static Result PartTwo(string input)
     {
         long floor = 0;
         int i;
 
-        for (i = 0; i < data.Length; i++)
-        {
-            floor += Next(data[i], floor);
+        for (i = 0; i < input.Length; i++) {
+            var ch = input[i];
+            floor += ch == '(' ? 1 : -1;
             if (floor < 0)
                 break;
         }
 
         return i + 1;
-    }
-
-    private static long Next(char c, long floor)
-    {
-        return c == '(' ? 1 : -1;
     }
 }
