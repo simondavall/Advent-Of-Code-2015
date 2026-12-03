@@ -1,57 +1,71 @@
-﻿namespace Day03;
+﻿#!/user/bin/env -S dotnet --
+#:include ../AocBase.cs
+#:project ../AocHelper/AocHelper.csproj
 
-internal static partial class Program {
-  private const string Title = "\n## Day 3: Perfectly Spherical Houses in a Vacuum ##";
-  private const string AdventOfCode = "https://adventofcode.com/2015/day/3";
-  private const long ExpectedPartOne = 2572;
-  private const long ExpectedPartTwo = 2631;
+namespace Aoc.Day01;
 
+internal abstract class Solution : AocBase
+{
+    private static readonly AocArgs AocArgs = new() {
+        Title = "\n## Day 3: Perfectly Spherical Houses in a Vacuum ##",
+        AdventOfCode = "https://adventofcode.com/2015/day/3",
+        ExpectedPartOne = 2572,
+        ExpectedPartTwo = 2631
+    };
 
-  private static readonly Dictionary<char, (int, int)> Directions = new()
-  {
-    {'^', (0, -1)},
-    {'v', (0, 1)},
-    {'<', (-1, 0)},
-    {'>', (1, 0)},
-  };
-  
-  private static long PartOne(string data) {
-    (int x, int y) santa = (0, 0);
-    var visited = new HashSet<(int, int)> { santa };
-
-    foreach (char c in data)
+    private static int Main(string[] args)
     {
-      var (dx, dy) = Directions[c];
-      santa.x += dx;
-      santa.y += dy;
-      visited.Add(santa);
+        if (args.Length == 0) {
+            Console.Write("No input files specified in command line");
+            return 1;
+        }
+
+        return Execute(args, AocArgs, PartOne, PartTwo);
     }
-    
-    return visited.Count;
-  }
 
-  private static long PartTwo(string data) {
-    (int x, int y) santa = (0, 0);
-    (int x, int y) roboSanta = (0, 0);
-    var visited = new HashSet<(int, int)> { santa };
+    private static readonly Dictionary<char, (int, int)> Directions = new() {
+        { '^', (0, -1) },
+        { 'v', (0, 1) },
+        { '<', (-1, 0) },
+        { '>', (1, 0) },
+    };
 
-    foreach ((int idx, char c) in data.Index())
+    private static Result PartOne(string input)
     {
-      var (dx, dy) = Directions[c];
-      if (idx % 2 == 1)
-      {
-        santa.x += dx;
-        santa.y += dy;
-        visited.Add(santa);
-      }
-      else
-      {
-        roboSanta.x += dx;
-        roboSanta.y += dy;
-        visited.Add(roboSanta);
-      }
+        (int x, int y) santa = (0, 0);
+        var visited = new HashSet<(int, int)> { santa };
+
+        foreach (var ch in input) {
+            var (dx, dy) = Directions[ch];
+            santa.x += dx;
+            santa.y += dy;
+            visited.Add(santa);
+        }
+
+        return visited.Count;
     }
-    
-    return visited.Count;
-  }
+
+    private static Result PartTwo(string input)
+    {
+        (int x, int y) santa = (0, 0);
+        (int x, int y) roboSanta = (0, 0);
+        var visited = new HashSet<(int, int)> { santa };
+
+        for (var idx = 0; idx < input.Length; idx++) {
+            var ch = input[idx];
+            var (dx, dy) = Directions[ch];
+            if (idx % 2 == 1) {
+                santa.x += dx;
+                santa.y += dy;
+                visited.Add(santa);
+            }
+            else {
+                roboSanta.x += dx;
+                roboSanta.y += dy;
+                visited.Add(roboSanta);
+            }
+        }
+
+        return visited.Count;
+    }
 }
