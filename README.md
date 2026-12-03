@@ -60,4 +60,48 @@ dotnet run .\Aoc.cs
 
 # All results with execution timings #
 
-##### To be inserted here
+## Day 1: Not Quite Lisp ##
+https://adventofcode.com/2015/day/1
+
+File: .\input.txt
+
+Part 1 Result: 74 in 0.0323ms\
+Part 2 Result: 1795 in 0.0069ms
+
+Great Success!!!
+
+
+## Day 2: I Was Told There Would Be No Math ##
+https://adventofcode.com/2015/day/2
+
+File: .\input.txt
+
+Part 1 Result: 1606483 in 0.4131ms\
+Part 2 Result: 3842356 in 0.3315ms
+
+Great Success!!!
+
+
+## Day 3: Perfectly Spherical Houses in a Vacuum ##
+https://adventofcode.com/2015/day/3
+
+File: .\input.txt
+
+Part 1 Result: 2572 in 0.394ms\
+Part 2 Result: 2631 in 0.2638ms
+
+Great Success!!!
+
+
+## Day 4: The Ideal Stocking Stuffer ##
+https://adventofcode.com/2015/day/4
+
+File: .\input.txt
+
+Part 1 Result: 282749 in 28.1832ms\
+Part 2 Result: 9962624 in 968.7342ms
+
+Great Success!!!
+
+All solutions ran in (ms): 1085.6989
+4/4 solutions passed successfully!.
