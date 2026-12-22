@@ -14,13 +14,21 @@ public static class Helper
 
     throw new InvalidCastException($"Not a valid integer: {str}");
   }
+  
+  public static ushort ToUShort(this string str)
+  {
+    if (ushort.TryParse(str, out var value))
+      return value;
+
+    throw new InvalidCastException($"Not a valid ushort: {str}");
+  }
 
   public static long ToLong(this string str)
   {
     if (long.TryParse(str, out var value))
       return value;
 
-    throw new InvalidCastException($"Not a valid integer: {str}");
+    throw new InvalidCastException($"Not a valid long: {str}");
   }
 
   public static T[] CreateArray<T>(int size, T defaultValue)
