@@ -12,25 +12,26 @@ internal static class AocPublish
     /// </summary>
     internal static async Task<int> Main(string[] args)
     {
-        var baseWorkingDirectory = Directory.GetCurrentDirectory();
+        string baseWorkingDirectory = Directory.GetCurrentDirectory();
         var count = 0;
         var exitCode = 0;
         
         if (args.Length > 0) {
-            foreach (var arg in args) {
-                var status = await PublishNativeAot(arg, baseWorkingDirectory);
+            foreach (string arg in args) {
+                int status = await PublishNativeAot(arg, baseWorkingDirectory);
                 if  (status != 0)
                     exitCode = status;
                 count++;
             }
         }
         else {
-            foreach (var day in Enumerable.Range(1, 25).ToString("Day00"))
+            foreach (string day in Enumerable.Range(1, 25).ToString("Day00"))
             {
-                var status = await PublishNativeAot(day, baseWorkingDirectory);
+                int status = await PublishNativeAot(day, baseWorkingDirectory);
                 if  (status != 0)
                     exitCode = status;
-                count++;
+                if (status != 2)
+                    count++;
             }
         }
         
@@ -41,7 +42,7 @@ internal static class AocPublish
     private static async Task<int> PublishNativeAot(string day, string baseWorkingDirectory)
     {
         if (!Directory.Exists($@"{baseWorkingDirectory}\{day}"))
-            return 1;
+            return 2;
             
         Console.WriteLine($"Publishing {day}");
             
@@ -72,23 +73,24 @@ internal static class AocPublish
         using var process = Process.Start(startInfo)!;
         await process.WaitForExitAsync();
             
-        var output = await process.StandardOutput.ReadToEndAsync();
+        string output = await process.StandardOutput.ReadToEndAsync();
         Console.WriteLine("Output");
         Console.WriteLine(output);
             
-        var exitCode = process.ExitCode;
-        if (exitCode != 0) {
-            Console.WriteLine($"Exit code: {exitCode}");
-            var error = await process.StandardError.ReadToEndAsync();
-            Console.WriteLine(error);
-        }
+        int exitCode = process.ExitCode;
+        if (exitCode == 0) 
+            return exitCode;
         
+        Console.WriteLine($"Exit code: {exitCode}");
+        string error = await process.StandardError.ReadToEndAsync();
+        Console.WriteLine(error);
+
         return exitCode;
     }
     
     private static IEnumerable<string> ToString(this IEnumerable<int> list, string format)
     {
-        foreach (var item in list)
+        foreach (int item in list)
             yield return item.ToString(format);
     }
 }
