@@ -9,8 +9,8 @@ internal abstract class Solution : AocBase
     private static readonly AocArgs AocArgs = new() {
         Title = "\n## Day 5: Doesn't He Have Intern-Elves For This? ##",
         AdventOfCode = "https://adventofcode.com/2015/day/5",
-        ExpectedPartOne = 0,
-        ExpectedPartTwo = 0
+        ExpectedPartOne = 238,
+        ExpectedPartTwo = 69
     };
 
     private static Result PartOne(string input)
