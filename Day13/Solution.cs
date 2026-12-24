@@ -2,8 +2,6 @@
 #:include ../AocBase.cs
 #:project ../AocHelper/AocHelper.csproj
 
-using System.Diagnostics;
-using System.Text;
 using System.Text.RegularExpressions;
 using AocHelper;
 
@@ -15,8 +13,8 @@ internal abstract partial class Solution : AocBase
     {
         Title = "\n## Day 13: Knights of the Dinner Table ##",
         AdventOfCode = "https://adventofcode.com/2015/day/13",
-        ExpectedPartOne = 0,
-        ExpectedPartTwo = 0
+        ExpectedPartOne = 664,
+        ExpectedPartTwo = 640
     };
 
     private static Dictionary<(char, char), int> _happiness = [];
