@@ -67,7 +67,7 @@ internal static class Aoc
         }
         
         stopwatch.Stop();
-        Console.WriteLine($"All solutions ran in (ms): {stopwatch.Elapsed.TotalMilliseconds}");
+        Console.WriteLine($"All solutions ran in (ms): {stopwatch.Elapsed.TotalMilliseconds}\\");
 
         if (failed.Count > 0)
             Console.Write($"Incorrect results found for {failed.Count}/{count} solutions.");
