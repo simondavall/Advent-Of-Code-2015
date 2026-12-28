@@ -17,6 +17,7 @@ internal abstract class Solution : AocBase
     };
 
     private static int _combinationsFound;
+    private static int _minimumContainersUsed = int.MaxValue;
     private static int[] _containers = [];
     private static int _target;
     
@@ -31,9 +32,7 @@ internal abstract class Solution : AocBase
         
         return _combinationsFound;
     }
-    
-    private static int _minimumContainersUsed = int.MaxValue;
-    
+
     private static Result PartTwo(string input)
     {
         _combinationsFound = 0;
@@ -42,6 +41,23 @@ internal abstract class Solution : AocBase
         GetMinimumContainerCombinations(0, 0, 0);
         
         return _combinationsFound;
+    }
+    
+    private static void GetCombinations(int tally, int depth)
+    {
+        if (tally == _target) {
+            _combinationsFound++;
+            return;
+        }
+
+        if (tally > _target || depth > _containers.Length - 1)
+            return;
+
+        int nextContainer = _containers[depth];
+        int newTally = tally + nextContainer;
+        
+        GetCombinations(tally, depth + 1);
+        GetCombinations(newTally, depth + 1);
     }
     
     private static void GetMinimumContainerCombinations(int tally, int containersUsed, int depth)
@@ -64,23 +80,6 @@ internal abstract class Solution : AocBase
         
         GetMinimumContainerCombinations(tally, containersUsed, depth + 1);
         GetMinimumContainerCombinations(newTally, newContainersUsed, depth + 1);
-    }
-    
-    private static void GetCombinations(int tally, int depth)
-    {
-        if (tally == _target) {
-            _combinationsFound++;
-            return;
-        }
-
-        if (tally > _target || depth > _containers.Length - 1)
-            return;
-
-        int nextContainer = _containers[depth];
-        int newTally = tally + nextContainer;
-        
-        GetCombinations(tally, depth + 1);
-        GetCombinations(newTally, depth + 1);
     }
     
     private class DescendingInts : IComparer<int>
