@@ -13,7 +13,7 @@ internal abstract class Solution : AocBase
         Title = "\n## Day 20: Infinite Elves and Infinite Houses ##",
         AdventOfCode = "https://adventofcode.com/2015/day/20",
         ExpectedPartOne = 786240,
-        ExpectedPartTwo = 0
+        ExpectedPartTwo = 831600
     };
     
     private static Result PartOne(string input)
